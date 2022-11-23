@@ -1,4 +1,4 @@
-import { FormEvent, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 interface CarrinhoProp {
   spr_qtd: number;
@@ -22,7 +22,7 @@ export function Produtos({
   adicionarProduto,
   somarTotal,
 }: ProdutoProps) {
-  const [qtdItem, aumentarQtd] = useState<number>(1);
+  const [qtdItem, adicionaQuatidade] = useState<number>(1);
 
   function adicionarItemCarrinho(
     nomeProduto: string,
@@ -38,6 +38,7 @@ export function Produtos({
 
     somarTotal(valorProduto * qtdItem);
 
+    adicionaQuatidade(1);
   }
 
   return (
@@ -56,9 +57,12 @@ export function Produtos({
                 id={"input" + pro_id}
                 type="number"
                 name="spr_qtd"
-                className="form-control"
+                className="form-control inputQtdProduto"
+                value={qtdItem}
                 defaultValue={1}
-                onChange={(event) => aumentarQtd(parseInt(event.target.value))}
+                onChange={(event) =>
+                  adicionaQuatidade(parseInt(event.target.value))
+                }
               />
             </div>
           </div>

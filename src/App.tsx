@@ -3,8 +3,8 @@ import { Carrinho } from "./components/Carrinho";
 import { Categorias } from "./components/Categorias";
 import { Placeholders } from "./components/Loading/Placehoders";
 import { Spiner } from "./components/Loading/Spiner";
-import { FinalizarPedido } from "./components/Modals/FinalizarPedido";
 import { Produtos } from "./components/Produtos";
+import { ModalFinalizarPedido } from "./components/Pedido/ModalFinalizarPedido";
 import libAxios from "./libraries/LibAxios";
 import tokenSystem from "./libraries/TokenApp";
 
@@ -277,7 +277,10 @@ function App() {
           </div>
         </div>
       </div>
-      <FinalizarPedido valorCompra={totalVenda} carrinhoCompra={carrinho} />
+      <ModalFinalizarPedido
+        valorCompra={totalVenda}
+        carrinhoCompra={carrinho}
+      />
     </>
   );
 }

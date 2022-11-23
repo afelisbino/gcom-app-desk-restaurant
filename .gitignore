@@ -22,3 +22,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+src/libraries/LibAxios.ts
+src/libraries/TokenApp.ts
