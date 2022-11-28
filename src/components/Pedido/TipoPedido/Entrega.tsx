@@ -72,6 +72,19 @@ export function Entrega({
       informarTaxaEndereco(valorDinheiro);
     } else {
       informarTaxaEndereco(0);
+      informarTotalCompra(valorCompra);
+    }
+  }
+
+  function calcularTrocoVenda(valorPago: string) {
+    let valorDinheiro: number = parseFloat(valorPago.replace(",", "."));
+
+    if (valorDinheiro > valorCompra + taxaEntregaEndereco) {
+      let valorTroco = valorDinheiro - (valorCompra + taxaEntregaEndereco);
+
+      informarTroco(valorTroco);
+    } else {
+      informarTroco(0);
     }
   }
 
@@ -438,11 +451,29 @@ export function Entrega({
             </div>
             <hr />
             <div className="row mb-3">
-              <TrocoPedido
-                valorCompra={totalCompra === 0 ? valorCompra : totalCompra}
-                valorTaxa={taxaEntregaEndereco ?? 0}
-                retornarTroco={informarTroco}
-              />
+              <div className="col-sm-12 col-md-6">
+                <div className="form-floating">
+                  <input
+                    type="text"
+                    name="valorPago"
+                    id="valorPago"
+                    className="form-control shadow"
+                    placeholder="Valor pago"
+                    onChange={(event) => {
+                      calcularTrocoVenda(event.target.value);
+                    }}
+                  />
+                  <label htmlFor="valorPago">Valor Pago</label>
+                </div>
+              </div>
+              <div className="col-sm-12 col-md-6">
+                <h2 className="text-center text-danger">
+                  {"Troco: "}
+                  <span id="valorTroco" className="h2">
+                    {"R$ " + totalTroco.toFixed(2)}
+                  </span>
+                </h2>
+              </div>
             </div>
             <div className="row">
               <div className="modal-footer">
@@ -452,6 +483,7 @@ export function Entrega({
                     className="btn btn-danger"
                     data-bs-dismiss="modal"
                     disabled={processandoPedido}
+                    onClick={limparFormulario}
                   >
                     Voltar
                   </button>

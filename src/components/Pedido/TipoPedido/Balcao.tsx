@@ -130,6 +130,7 @@ export function Balcao({
                 className="btn btn-danger"
                 data-bs-dismiss="modal"
                 disabled={processandoPedido}
+                onClick={limparFormulario}
               >
                 Voltar
               </button>

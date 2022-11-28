@@ -42,7 +42,7 @@ function App() {
   );
 
   const [carrinho, adicionarCarrinho] = useState<CarrinhoProp[]>([]);
-  const [totalVenda, adicionarTotalVenda] = useState<number>(0.0);
+  const [totalVenda, adicionarTotalVenda] = useState<number>(0);
 
   useEffect(() => {
     listarCategorias();
